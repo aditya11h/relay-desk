@@ -28,4 +28,3 @@ export async function connect(url = uri) {
   await mongoose.connect(url, { serverSelectionTimeoutMS: 4000 });
   await Item.init();
 }
-
