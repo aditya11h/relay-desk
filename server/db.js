@@ -11,7 +11,7 @@ const loan = new mongoose.Schema(
     out: { type: Date, required: true },
     returned: Date,
   },
-  { _id: false },
+  { _id: true },
 );
 const schema = new mongoose.Schema(
   {
@@ -28,3 +28,4 @@ export async function connect(url = uri) {
   await mongoose.connect(url, { serverSelectionTimeoutMS: 4000 });
   await Item.init();
 }
+

@@ -69,12 +69,12 @@ app.post("/api/items/:id/checkout", async (req, res) => {
 });
 app.post("/api/items/:id/return", async (req, res) => {
   const { id } = req.params;
-  const out = req.body?.out;
-  if (typeof out !== "string" || !Number.isFinite(Date.parse(out)))
-    bad("Specify the checkout timestamp.");
+  const loanId = req.body?.loanId;
+  if (typeof loanId !== "string" || !/^[a-f0-9]{24}$/i.test(loanId))
+    bad("Specify a valid loan ID.");
   // Only return the loan the client saw. Keep the latest 20 completed loans.
   const item = await Item.findOneAndUpdate(
-    { _id: id, "current.out": new Date(out) },
+    { _id: id, "current._id": loanId },
     [
       {
         $set: {
@@ -113,3 +113,4 @@ app.use((err, req, res, next) => {
     .status(500)
     .json({ error: "Could not complete the request. Please retry." });
 });
+
