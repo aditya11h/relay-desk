@@ -1,0 +1,28 @@
+{
+  "name": "relay-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/start.js",
+    "test": "node --env-file-if-exists=.env --test tests/api.test.js",
+    "seed": "node --env-file-if-exists=.env server/seed.js",
+    "test:ui": "node --env-file-if-exists=.env tests/browser.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^8.19.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.552.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "playwright-core": "^1.56.0",
+    "prettier": "^3.6.0"
+  }
+}
